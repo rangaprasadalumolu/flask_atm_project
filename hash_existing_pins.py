@@ -1,32 +1,45 @@
+
 import sqlite3
+import os
 from werkzeug.security import generate_password_hash
 
-conn = sqlite3.connect("atm.db")
+DATABASE = os.path.join(os.path.dirname(__file__), "atm.db")
 
-cursor = conn.cursor()
 
-users = cursor.execute(
-    "SELECT account_no,pin FROM users"
-).fetchall()
+def hash_existing_pins():
 
-for account_no, pin in users:
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
 
-    if len(pin) == 4:
+    users = cursor.execute(
+        "SELECT account_no, pin FROM users"
+    ).fetchall()
 
-        cursor.execute(
-            """
-            UPDATE users
-            SET pin=?
-            WHERE account_no=?
-            """,
-            (
-                generate_password_hash(pin),
-                account_no
-            )
-        )
+    updated_count = 0
 
-conn.commit()
+    for account_no, pin in users:
 
-conn.close()
+        # Skip PINs that are already hashed
+        if pin.startswith(("scrypt:", "pbkdf2:")):
+            continue
 
-print("Existing PINs hashed successfully.")
+        if len(pin) == 4 and pin.isdigit():
+
+            hashed_pin = generate_password_hash(pin)
+
+            cursor.execute("""
+                UPDATE users
+                SET pin = ?
+                WHERE account_no = ?
+            """, (hashed_pin, account_no))
+
+            updated_count += 1
+
+    conn.commit()
+    conn.close()
+
+    print(f"{updated_count} existing PINs hashed successfully.")
+
+
+if __name__ == "__main__":
+    hash_existing_pins()

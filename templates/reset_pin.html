@@ -1,85 +1,123 @@
+
 {% extends "base.html" %}
 
 {% block title %}
-
-Reset PIN
-
+Reset ATM PIN
 {% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-4">
 
-<div class="col-md-5">
+    <div class="row justify-content-center">
 
-<div class="card shadow">
+        <div class="col-lg-5 col-md-7">
 
-<div class="card-header bg-success text-white">
+            <div class="card atm-operation-card">
 
-<h3 class="text-center">
+                <div class="atm-operation-header">
 
-Reset PIN
+                    <div class="operation-icon reset-pin-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
 
-</h3>
+                    <h3 class="operation-title">
+                        Reset ATM PIN
+                    </h3>
 
-</div>
+                    <p class="operation-subtitle">
+                        Create a new 4-digit PIN for your account.
+                    </p>
 
-<div class="card-body">
+                </div>
 
-<form method="POST">
+                <div class="card-body p-4">
 
-<div class="mb-3">
+                    <form method="POST">
 
-<label>
+                        <div class="mb-3">
 
-New PIN
+                            <label for="new_pin" class="form-label">
+                                New PIN
+                            </label>
 
-</label>
+                            <input
+                                type="password"
+                                id="new_pin"
+                                name="new_pin"
+                                maxlength="4"
+                                minlength="4"
+                                pattern="[0-9]{4}"
+                                inputmode="numeric"
+                                autocomplete="new-password"
+                                class="form-control atm-pin-input"
+                                placeholder="Enter new PIN"
+                                required>
 
-<input
-type="password"
-name="new_pin"
-maxlength="4"
-class="form-control"
-required>
+                        </div>
 
-</div>
+                        <div class="mb-4">
 
-<div class="mb-4">
+                            <label for="confirm_pin" class="form-label">
+                                Confirm New PIN
+                            </label>
 
-<label>
+                            <input
+                                type="password"
+                                id="confirm_pin"
+                                name="confirm_pin"
+                                maxlength="4"
+                                minlength="4"
+                                pattern="[0-9]{4}"
+                                inputmode="numeric"
+                                autocomplete="new-password"
+                                class="form-control atm-pin-input"
+                                placeholder="Re-enter new PIN"
+                                required>
 
-Confirm PIN
+                        </div>
 
-</label>
+                        <div class="atm-reset-info mb-4">
 
-<input
-type="password"
-name="confirm_pin"
-maxlength="4"
-class="form-control"
-required>
+                            <i class="bi bi-info-circle me-2"></i>
 
-</div>
+                            Your PIN must contain exactly 4 digits.
 
-<div class="d-grid">
+                        </div>
 
-<button
-class="btn btn-success">
+                        <div class="d-grid">
 
-Reset PIN
+                            <button type="submit"
+                                    class="btn atm-operation-btn reset-pin-btn">
 
-</button>
+                                <i class="bi bi-check-circle me-2"></i>
+                                Reset PIN
 
-</div>
+                            </button>
 
-</form>
+                        </div>
 
-</div>
+                    </form>
 
-</div>
+                </div>
 
-</div>
+                <div class="card-footer atm-operation-footer text-center">
+
+                    <a href="{{ url_for('login') }}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Login
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

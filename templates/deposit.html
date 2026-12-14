@@ -1,61 +1,90 @@
 {% extends "base.html" %}
 
 {% block title %}
-Deposit Money
+ATM Banking | Cash Deposit
 {% endblock %}
 
 {% block content %}
 
 <div class="row justify-content-center">
 
-    <div class="col-lg-5 col-md-7">
+    <div class="col-lg-5 col-md-7 col-sm-10">
 
-        <div class="card shadow-lg border-0 rounded-4">
+        <div class="card atm-operation-card">
 
-            <div class="card-header bg-success text-white text-center py-3">
+            <!-- HEADER -->
+            <div class="card-header atm-operation-header text-center">
 
-                <i class="bi bi-cash-stack display-5"></i>
+                <div class="operation-icon deposit-operation-icon">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
 
-                <h3 class="mt-2">
-
-                    Deposit Money
-
+                <h3 class="mt-3 mb-1">
+                    CASH DEPOSIT
                 </h3>
+
+                <p class="mb-0">
+                    Deposit money into your account
+                </p>
 
             </div>
 
-            <div class="card-body p-4">
+
+            <!-- DEPOSIT FORM -->
+            <div class="card-body p-4 p-md-5">
+
+                <div class="text-center mb-4">
+
+                    <h5 class="operation-title">
+                        Enter Deposit Amount
+                    </h5>
+
+                    <p class="operation-subtitle">
+                        Enter the amount you wish to deposit.
+                    </p>
+
+                </div>
+
 
                 <form method="POST">
 
                     <div class="mb-4">
 
                         <label class="form-label">
-
-                            Amount (₹)
-
+                            <i class="bi bi-currency-rupee me-2"></i>
+                            Deposit Amount (₹)
                         </label>
 
                         <input
                             type="number"
-                            class="form-control form-control-lg"
+                            class="form-control form-control-lg atm-input deposit-amount-input"
                             name="amount"
                             min="1"
                             step="0.01"
-                            placeholder="Enter Deposit Amount"
-                            required>
+                            placeholder="0.00"
+                            required
+                            autofocus>
 
                     </div>
+
+
+                    <div class="deposit-info mb-4">
+
+                        <i class="bi bi-info-circle-fill me-2"></i>
+
+                        Please enter a valid amount greater than zero.
+
+                    </div>
+
 
                     <div class="d-grid">
 
                         <button
                             type="submit"
-                            class="btn btn-success btn-lg">
+                            class="btn btn-success btn-lg atm-operation-btn">
 
-                            <i class="bi bi-arrow-down-circle"></i>
-
-                            Continue
+                            <i class="bi bi-arrow-down-circle me-2"></i>
+                            Continue to Deposit
 
                         </button>
 
@@ -65,16 +94,24 @@ Deposit Money
 
             </div>
 
-            <div class="card-footer text-center">
+
+            <!-- FOOTER -->
+            <div class="card-footer atm-operation-footer text-center">
 
                 <a href="{{ url_for('dashboard') }}"
-                   class="btn btn-outline-secondary">
+                   class="btn btn-outline-primary w-100">
 
-                    <i class="bi bi-arrow-left"></i>
-
+                    <i class="bi bi-arrow-left me-2"></i>
                     Back to Dashboard
 
                 </a>
+
+                <div class="security-note mt-3">
+
+                    <i class="bi bi-shield-check me-1"></i>
+                    Secure Banking Transaction
+
+                </div>
 
             </div>
 

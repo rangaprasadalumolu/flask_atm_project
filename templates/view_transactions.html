@@ -1,67 +1,142 @@
+
 {% extends "base.html" %}
 
-{% block title %}Transactions{% endblock %}
+{% block title %}All Transactions{% endblock %}
 
 {% block content %}
 
-<h2>All Transactions</h2>
+<div class="admin-transactions-page">
 
-<form class="mb-3">
+    <div class="admin-transactions-header">
+        <div>
+            <h2 class="admin-transactions-title">All Transactions</h2>
+            <p class="admin-transactions-subtitle">
+                Monitor and review all ATM account transactions.
+            </p>
+        </div>
 
-<input
-type="text"
-name="search"
-class="form-control"
-placeholder="Search Account..."
-value="{{ search }}">
+        <div class="transactions-header-icon">
+            <i class="bi bi-arrow-left-right"></i>
+        </div>
+    </div>
 
-</form>
+    <div class="admin-transactions-card">
 
-<div class="table-responsive">
+        <form method="GET" class="transaction-search-form">
 
-<table class="table table-striped table-hover">
+            <div class="transaction-search-box">
+                <i class="bi bi-search"></i>
 
-<thead class="table-dark">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by account number..."
+                    value="{{ search }}">
+            </div>
 
-<tr>
+            <button type="submit" class="transaction-search-btn">
+                Search
+            </button>
 
-<th>Account</th>
+        </form>
 
-<th>Type</th>
+        <div class="transactions-table-heading">
+            <h5>
+                <i class="bi bi-receipt"></i>
+                Transaction Records
+            </h5>
+        </div>
 
-<th>Amount</th>
+        <div class="table-responsive">
 
-<th>Balance</th>
+            <table class="table admin-transactions-table">
 
-<th>Date</th>
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Balance</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
 
-</tr>
+                <tbody>
 
-</thead>
+                    {% for r in records %}
 
-<tbody>
+                    <tr>
 
-{% for r in records %}
+                        <td>
+                            <span class="transaction-account">
+                                {{ r.account_no }}
+                            </span>
+                        </td>
 
-<tr>
+                        <td>
+                            {% if r.transaction_type == 'Deposit' %}
+                                <span class="admin-transaction-badge admin-deposit-badge">
+                                    <i class="bi bi-arrow-down-circle"></i>
+                                    Deposit
+                                </span>
+                            {% else %}
+                                <span class="admin-transaction-badge admin-withdrawal-badge">
+                                    <i class="bi bi-arrow-up-circle"></i>
+                                    Withdrawal
+                                </span>
+                            {% endif %}
+                        </td>
 
-<td>{{ r.account_no }}</td>
+                        <td>
+                            <span class="admin-transaction-amount">
+                                ₹ {{ "%.2f"|format(r.amount) }}
+                            </span>
+                        </td>
 
-<td>{{ r.transaction_type }}</td>
+                        <td>
+                            <span class="admin-transaction-balance">
+                                ₹ {{ "%.2f"|format(r.balance) }}
+                            </span>
+                        </td>
 
-<td>₹ {{ "%.2f"|format(r.amount) }}</td>
+                        <td>
+                            <span class="admin-transaction-date">
+                                <i class="bi bi-calendar3"></i>
+                                {{ r.transaction_date }}
+                            </span>
+                        </td>
 
-<td>₹ {{ "%.2f"|format(r.balance) }}</td>
+                    </tr>
 
-<td>{{ r.transaction_date }}</td>
+                    {% else %}
 
-</tr>
+                    <tr>
+                        <td colspan="5">
+                            <div class="admin-transactions-empty">
+                                <i class="bi bi-receipt"></i>
+                                <h5>No Transactions Found</h5>
+                                <p>There are no transaction records to display.</p>
+                            </div>
+                        </td>
+                    </tr>
 
-{% endfor %}
+                    {% endfor %}
 
-</tbody>
+                </tbody>
 
-</table>
+            </table>
+
+        </div>
+
+        <div class="admin-transactions-footer">
+            <a href="{{ url_for('admin_dashboard') }}" class="transactions-back-btn">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
 
 </div>
 

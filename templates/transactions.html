@@ -1,104 +1,130 @@
+
 {% extends "base.html" %}
 
-{% block title %}Transaction History{% endblock %}
+{% block title %}
+Transaction History
+{% endblock %}
 
 {% block content %}
 
-<div class="card shadow">
+<div class="container py-4">
 
-    <div class="card-header bg-primary text-white">
+    <div class="card atm-transactions-card">
 
-        <h3 class="mb-0">
-            Transaction History
-        </h3>
+        <div class="card-header atm-history-header">
 
-    </div>
+            <div class="d-flex align-items-center gap-3">
 
-    <div class="card-body">
+                <div class="history-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
 
-        {% if records %}
+                <div>
+                    <h3 class="mb-1">Transaction History</h3>
+                    <p class="mb-0">View your account activity and transactions.</p>
+                </div>
 
-        <div class="table-responsive">
-
-            <table class="table table-striped table-hover">
-
-                <thead class="table-dark">
-
-                    <tr>
-
-                        <th>Date</th>
-
-                        <th>Type</th>
-
-                        <th>Amount</th>
-
-                        <th>Balance</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {% for t in records %}
-
-                    <tr>
-
-                        <td>{{ t.transaction_date }}</td>
-
-                        <td>
-
-                            {% if t.transaction_type=="Deposit" %}
-
-                            <span class="badge bg-success">
-
-                                Deposit
-
-                            </span>
-
-                            {% else %}
-
-                            <span class="badge bg-danger">
-
-                                Withdrawal
-
-                            </span>
-
-                            {% endif %}
-
-                        </td>
-
-                        <td>
-
-                            ₹ {{ "%.2f"|format(t.amount) }}
-
-                        </td>
-
-                        <td>
-
-                            ₹ {{ "%.2f"|format(t.balance) }}
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
+            </div>
 
         </div>
 
-        {% else %}
+        <div class="card-body p-4">
 
-        <div class="alert alert-info">
+            {% if records %}
 
-            No transactions available.
+            <div class="table-responsive">
+
+                <table class="table atm-history-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Transaction Type</th>
+                            <th>Amount</th>
+                            <th>Available Balance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for t in records %}
+
+                        <tr>
+
+                            <td>
+                                <i class="bi bi-calendar3 me-2 text-secondary"></i>
+                                {{ t.transaction_date }}
+                            </td>
+
+                            <td>
+
+                                {% if t.transaction_type == "Deposit" %}
+
+                                <span class="transaction-badge deposit-badge">
+                                    <i class="bi bi-arrow-down-circle me-1"></i>
+                                    Deposit
+                                </span>
+
+                                {% else %}
+
+                                <span class="transaction-badge withdrawal-badge">
+                                    <i class="bi bi-arrow-up-circle me-1"></i>
+                                    Withdrawal
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td class="transaction-amount">
+                                ₹ {{ "%.2f"|format(t.amount) }}
+                            </td>
+
+                            <td class="transaction-balance">
+                                ₹ {{ "%.2f"|format(t.balance) }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="atm-empty-state">
+
+                <div class="empty-state-icon">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <h5>No Transactions Yet</h5>
+
+                <p>
+                    Your deposit and withdrawal history will appear here.
+                </p>
+
+            </div>
+
+            {% endif %}
 
         </div>
 
-        {% endif %}
+        <div class="card-footer atm-history-footer">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Dashboard
+
+            </a>
+
+        </div>
 
     </div>
 

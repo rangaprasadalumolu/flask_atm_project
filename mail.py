@@ -1,32 +1,47 @@
+
 import os
 import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+import logging
+from pathlib import Path
+from email.message import EmailMessage
+from dotenv import load_dotenv
 
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 587
+logger = logging.getLogger(__name__)
 
-EMAIL = os.environ.get("EMAIL")
-APP_PASSWORD = os.environ.get("APP_PASSWORD")
+# Always load the latest credentials from this project's .env
+ENV_FILE = Path(__file__).with_name(".env")
+load_dotenv(ENV_FILE, override=True)
 
 
-def send_email(receiver_email, subject, message):
+def send_email(to_email, subject, body):
+
+    # Read credentials when sending, not just at import time
+    sender_email = os.getenv("EMAIL", "").strip()
+    app_password = os.getenv("APP_PASSWORD", "").replace(" ", "")
+
+    if not sender_email or not app_password:
+        logger.error("Email configuration is missing.")
+        return False
+
     try:
-        msg = MIMEMultipart()
-        msg["From"] = EMAIL
-        msg["To"] = receiver_email
-        msg["Subject"] = subject
+        message = EmailMessage()
+        message["Subject"] = subject
+        message["From"] = sender_email
+        message["To"] = to_email
+        message.set_content(body)
 
-        msg.attach(MIMEText(message, "plain"))
+        with smtplib.SMTP_SSL(
+            "smtp.gmail.com",
+            465,
+            timeout=30
+        ) as server:
 
-        server = smtplib.SMTP(SMTP_SERVER, SMTP_PORT)
-        server.starttls()
-        server.login(EMAIL, APP_PASSWORD)
-        server.sendmail(EMAIL, receiver_email, msg.as_string())
-        server.quit()
+            server.login(sender_email, app_password)
+            server.send_message(message)
 
+        logger.info("Email sent successfully.")
         return True
 
-    except Exception as e:
-        print(e)
+    except Exception:
+        logger.exception("Email sending failed")
         return False

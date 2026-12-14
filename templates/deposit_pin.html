@@ -1,76 +1,93 @@
+
 {% extends "base.html" %}
 
 {% block title %}
-Verify PIN
+Verify Deposit PIN
 {% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-4">
 
-    <div class="col-lg-5 col-md-6">
+    <div class="row justify-content-center">
 
-        <div class="card shadow-lg border-0 rounded-4">
+        <div class="col-lg-5 col-md-7">
 
-            <div class="card-header bg-primary text-white text-center">
+            <div class="card atm-operation-card atm-pin-card">
 
-                <i class="bi bi-shield-lock display-5"></i>
+                <div class="atm-operation-header">
 
-                <h3 class="mt-2">
-
-                    Verify PIN
-
-                </h3>
-
-            </div>
-
-            <div class="card-body p-4">
-
-                <form method="POST">
-
-                    <div class="mb-4">
-
-                        <label class="form-label">
-
-                            Enter Your 4-Digit PIN
-
-                        </label>
-
-                        <input
-                            type="password"
-                            class="form-control form-control-lg text-center"
-                            maxlength="4"
-                            minlength="4"
-                            name="pin"
-                            required>
-
+                    <div class="operation-icon pin-operation-icon">
+                        <i class="bi bi-shield-lock"></i>
                     </div>
 
-                    <div class="d-grid">
+                    <h3 class="operation-title">
+                        Verify PIN
+                    </h3>
 
-                        <button
-                            class="btn btn-primary btn-lg">
+                    <p class="operation-subtitle">
+                        Enter your 4-digit PIN to confirm the deposit.
+                    </p>
 
-                            <i class="bi bi-check-circle"></i>
+                </div>
 
-                            Confirm Deposit
+                <div class="card-body p-4">
 
-                        </button>
+                    <form method="POST">
 
-                    </div>
+                        <div class="mb-4">
 
-                </form>
+                            <label for="pin" class="form-label">
+                                Transaction PIN
+                            </label>
 
-            </div>
+                            <input
+                                type="password"
+                                id="pin"
+                                name="pin"
+                                class="form-control form-control-lg text-center atm-pin-input"
+                                placeholder="Enter 4-digit PIN"
+                                maxlength="4"
+                                minlength="4"
+                                pattern="[0-9]{4}"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                required>
 
-            <div class="card-footer text-center">
+                            <small class="atm-pin-hint">
+                                <i class="bi bi-lock-fill"></i>
+                                Your PIN is securely protected.
+                            </small>
 
-                <a href="{{ url_for('deposit') }}"
-                   class="btn btn-outline-secondary">
+                        </div>
 
-                    Cancel
+                        <div class="d-grid">
 
-                </a>
+                            <button type="submit"
+                                    class="btn atm-operation-btn">
+
+                                <i class="bi bi-check-circle me-2"></i>
+                                Confirm Deposit
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer atm-operation-footer text-center">
+
+                    <a href="{{ url_for('deposit') }}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Cancel
+
+                    </a>
+
+                </div>
 
             </div>
 

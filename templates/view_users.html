@@ -1,78 +1,133 @@
+
 {% extends "base.html" %}
 
-{% block title %}Users{% endblock %}
+{% block title %}User Management{% endblock %}
 
 {% block content %}
 
-<h2>User Management</h2>
+<div class="admin-users-page">
 
-<form class="mb-3">
+    <div class="admin-users-header">
+        <div>
+            <h2 class="admin-users-title">User Management</h2>
+            <p class="admin-users-subtitle">
+                View, search, and manage registered ATM users.
+            </p>
+        </div>
 
-<input
-type="text"
-name="search"
-class="form-control"
-placeholder="Search User..."
-value="{{ search }}">
+        <div class="users-header-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+    </div>
 
-</form>
+    <div class="admin-users-card">
 
-<div class="table-responsive">
+        <form method="GET" class="user-search-form">
 
-<table class="table table-bordered table-hover">
+            <div class="user-search-box">
+                <i class="bi bi-search"></i>
 
-<thead class="table-dark">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by account, name, or email..."
+                    value="{{ search }}">
+            </div>
 
-<tr>
+            <button type="submit" class="user-search-btn">
+                Search
+            </button>
 
-<th>Account</th>
+        </form>
 
-<th>Name</th>
+        <div class="users-table-heading">
+            <h5>
+                <i class="bi bi-person-lines-fill"></i>
+                Registered Users
+            </h5>
+        </div>
 
-<th>Email</th>
+        <div class="table-responsive">
 
-<th>Balance</th>
+            <table class="table admin-users-table">
 
-<th>Action</th>
+                <thead>
+                    <tr>
+                        <th>Account Number</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Balance</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
 
-</tr>
+                <tbody>
 
-</thead>
+                    {% for u in users %}
 
-<tbody>
+                    <tr>
+                        <td>
+                            <span class="user-account">
+                                {{ u.account_no }}
+                            </span>
+                        </td>
 
-{% for u in users %}
+                        <td>
+                            <div class="user-name-cell">
+                                <i class="bi bi-person-circle"></i>
+                                {{ u.name }}
+                            </div>
+                        </td>
 
-<tr>
+                        <td>{{ u.email }}</td>
 
-<td>{{ u.account_no }}</td>
+                        <td>
+                            <span class="user-balance">
+                                ₹ {{ "%.2f"|format(u.balance) }}
+                            </span>
+                        </td>
 
-<td>{{ u.name }}</td>
+                        <td class="text-center">
+                            <a
+                                href="{{ url_for('delete_user', account_no=u.account_no) }}"
+                                class="user-delete-btn"
+                                onclick="return confirm('Are you sure you want to delete this user?')">
 
-<td>{{ u.email }}</td>
+                                <i class="bi bi-trash3"></i>
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
 
-<td>₹ {{ "%.2f"|format(u.balance) }}</td>
+                    {% else %}
 
-<td>
+                    <tr>
+                        <td colspan="5">
+                            <div class="users-empty-state">
+                                <i class="bi bi-people"></i>
+                                <h5>No Users Found</h5>
+                                <p>No registered users match your search.</p>
+                            </div>
+                        </td>
+                    </tr>
 
-<a
-href="{{ url_for('delete_user',account_no=u.account_no) }}"
-class="btn btn-sm btn-danger"
-onclick="return confirm('Delete this user?')">
+                    {% endfor %}
 
-Delete
+                </tbody>
 
-</a>
+            </table>
 
-</td>
+        </div>
 
-</tr>
+        <div class="users-card-footer">
+            <a href="{{ url_for('admin_dashboard') }}" class="users-back-btn">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
 
-{% endfor %}
-
-</tbody>
-
-</table>
+    </div>
 
 </div>
 

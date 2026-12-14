@@ -1,103 +1,65 @@
+
 {% extends "base.html" %}
 
-{% block title %}
-
-Change PIN
-
-{% endblock %}
+{% block title %}Update PIN{% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
 
-<div class="col-md-5">
+            <div class="card shadow-lg border-0">
 
-<div class="card shadow">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">
+                        <i class="bi bi-shield-lock"></i>
+                        Update ATM PIN
+                    </h3>
+                </div>
 
-<div class="card-header bg-info text-white">
+                <div class="card-body p-4">
 
-<h3 class="text-center">
+                    <p class="text-muted text-center mb-4">
+                        Verify your registered email to change your ATM PIN.
+                    </p>
 
-Change PIN
+                    <form method="POST">
 
-</h3>
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Registered Email Address
+                            </label>
 
-</div>
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ email }}"
+                                placeholder="Enter registered email"
+                                required
+                            >
+                        </div>
 
-<div class="card-body">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-envelope"></i>
+                            Send OTP
+                        </button>
 
-<form method="POST">
+                    </form>
 
-<div class="mb-3">
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('dashboard') }}"
+                           class="text-decoration-none">
+                            Back to Dashboard
+                        </a>
+                    </div>
 
-<label>
+                </div>
+            </div>
 
-Current PIN
-
-</label>
-
-<input
-type="password"
-name="current_pin"
-maxlength="4"
-class="form-control"
-required>
-
-</div>
-
-<div class="mb-3">
-
-<label>
-
-New PIN
-
-</label>
-
-<input
-type="password"
-name="new_pin"
-maxlength="4"
-class="form-control"
-required>
-
-</div>
-
-<div class="mb-4">
-
-<label>
-
-Confirm New PIN
-
-</label>
-
-<input
-type="password"
-name="confirm_pin"
-maxlength="4"
-class="form-control"
-required>
-
-</div>
-
-<div class="d-grid">
-
-<button
-class="btn btn-info text-white">
-
-Update PIN
-
-</button>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
-
+        </div>
+    </div>
 </div>
 
 {% endblock %}

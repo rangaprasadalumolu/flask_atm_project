@@ -1,98 +1,206 @@
+
 {% extends "base.html" %}
 
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}
+Admin Dashboard
+{% endblock %}
 
 {% block content %}
 
-<h2 class="mb-4">
+<div class="container py-4">
 
-Admin Dashboard
+    <!-- Dashboard Heading -->
 
-</h2>
+    <div class="admin-welcome-section mb-4">
 
-<div class="row g-4">
+        <div>
+            <h2 class="admin-dashboard-title">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Admin Dashboard
+            </h2>
 
-<div class="col-md-4">
+            <p class="admin-dashboard-subtitle">
+                ATM Management System Overview
+            </p>
+        </div>
 
-<div class="card bg-primary text-white shadow">
+        <div class="admin-status">
+            <span class="admin-status-dot"></span>
+            Administrator Panel
+        </div>
 
-<div class="card-body text-center">
+    </div>
 
-<h5>Total Users</h5>
+    <!-- Statistics Cards -->
 
-<h2>{{ total_users }}</h2>
+    <div class="row g-4 mb-4">
 
-</div>
+        <div class="col-lg-4 col-md-6">
 
-</div>
+            <div class="card admin-stat-card users-stat-card">
 
-</div>
+                <div class="card-body">
 
-<div class="col-md-4">
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
 
-<div class="card bg-success text-white shadow">
+                    <p class="stat-label">Total Users</p>
 
-<div class="card-body text-center">
+                    <h2 class="stat-value">
+                        {{ total_users }}
+                    </h2>
 
-<h5>Total Transactions</h5>
+                    <p class="stat-description">
+                        Registered bank customers
+                    </p>
 
-<h2>{{ total_transactions }}</h2>
+                </div>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
+        <div class="col-lg-4 col-md-6">
 
-<div class="col-md-4">
+            <div class="card admin-stat-card transactions-stat-card">
 
-<div class="card bg-warning shadow">
+                <div class="card-body">
 
-<div class="card-body text-center">
+                    <div class="stat-icon">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
 
-<h5>Total Balance</h5>
+                    <p class="stat-label">Total Transactions</p>
 
-<h2>
+                    <h2 class="stat-value">
+                        {{ total_transactions }}
+                    </h2>
 
-₹ {{ "%.2f"|format(total_balance) }}
+                    <p class="stat-description">
+                        Total account transactions
+                    </p>
 
-</h2>
+                </div>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</div>
+        <div class="col-lg-4 col-md-6">
 
-</div>
+            <div class="card admin-stat-card balance-stat-card">
 
-<hr>
+                <div class="card-body">
 
-<div class="d-flex gap-3 flex-wrap">
+                    <div class="stat-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
 
-<a
-href="{{ url_for('add_user') }}"
-class="btn btn-success">
+                    <p class="stat-label">Total Balance</p>
 
-Add User
+                    <h2 class="stat-value">
+                        ₹ {{ "%.2f"|format(total_balance) }}
+                    </h2>
 
-</a>
+                    <p class="stat-description">
+                        Combined customer account balance
+                    </p>
 
-<a
-href="{{ url_for('view_users') }}"
-class="btn btn-primary">
+                </div>
 
-View Users
+            </div>
 
-</a>
+        </div>
 
-<a
-href="{{ url_for('view_transactions') }}"
-class="btn btn-dark">
+    </div>
 
-Transactions
+    <!-- Management Actions -->
 
-</a>
+    <div class="card admin-actions-card">
+
+        <div class="card-header admin-actions-header">
+
+            <h5 class="mb-0">
+                <i class="bi bi-grid-fill me-2"></i>
+                Management Options
+            </h5>
+
+            <p class="mb-0">
+                Manage customers and monitor transactions.
+            </p>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-3">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <a href="{{ url_for('add_user') }}"
+                       class="admin-action-link">
+
+                        <div class="admin-action-icon add-user-icon">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+
+                        <div>
+                            <h6>Add New User</h6>
+                            <p>Create a customer account</p>
+                        </div>
+
+                        <i class="bi bi-chevron-right ms-auto"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <a href="{{ url_for('view_users') }}"
+                       class="admin-action-link">
+
+                        <div class="admin-action-icon view-user-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+
+                        <div>
+                            <h6>View Users</h6>
+                            <p>Manage registered customers</p>
+                        </div>
+
+                        <i class="bi bi-chevron-right ms-auto"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <a href="{{ url_for('view_transactions') }}"
+                       class="admin-action-link">
+
+                        <div class="admin-action-icon view-transaction-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <div>
+                            <h6>Transactions</h6>
+                            <p>Review all account activity</p>
+                        </div>
+
+                        <i class="bi bi-chevron-right ms-auto"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

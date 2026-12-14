@@ -1,258 +1,2024 @@
 /* =====================================================
-   ATM MANAGEMENT SYSTEM - PROFESSIONAL CSS
+   ATM MANAGEMENT SYSTEM - MODERN ATM TERMINAL THEME
 ===================================================== */
 
-/* ===== BODY ===== */
+/* ===== GLOBAL ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
 
 body {
     margin: 0;
-    padding: 0;
     min-height: 100vh;
-    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
 
-    background: linear-gradient(
-        135deg,
-        #0f4c81 0%,
-        #1565c0 45%,
-        #42a5f5 100%
-    );
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #e8eef8;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0, 123, 255, 0.15), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(0, 180, 255, 0.10), transparent 30%),
+        linear-gradient(135deg, #071426, #0b1d35 55%, #101f36);
 
     background-attachment: fixed;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-/* ===== CONTAINER ===== */
-
-.container {
-    padding-top: 30px;
-    padding-bottom: 30px;
 }
 
 /* ===== NAVBAR ===== */
 
-.navbar {
-    background: rgba(0, 0, 0, 0.35) !important;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 15px rgba(0,0,0,.25);
+.atm-navbar {
+    background: rgba(5, 17, 34, 0.96) !important;
+    border-bottom: 1px solid rgba(70, 150, 255, 0.25);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
+    padding: 15px 0;
 }
 
 .navbar-brand {
-    font-size: 24px;
-    font-weight: bold;
-    color: white !important;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+    color: #ffffff !important;
+}
+
+.brand-highlight {
+    color: #38a5ff;
 }
 
 .nav-link {
-    color: white !important;
+    color: #cbd8e9 !important;
+    font-size: 14px;
     font-weight: 500;
+    padding: 10px 14px !important;
+    transition: 0.3s;
 }
 
 .nav-link:hover {
-    color: #ffd54f !important;
+    color: #45b3ff !important;
+}
+
+.nav-link i {
+    font-size: 15px;
+}
+
+.logout-link {
+    color: #ff7777 !important;
+}
+
+.logout-link:hover {
+    color: #ff4444 !important;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.atm-main {
+    flex: 1;
+    width: 100%;
+}
+
+.atm-main > .container {
+    padding-top: 15px;
+    padding-bottom: 15px;
 }
 
 /* ===== CARDS ===== */
 
 .card {
-    border: none;
-    border-radius: 18px;
-    background: rgba(255,255,255,0.96);
-    box-shadow: 0 15px 35px rgba(0,0,0,.25);
-    transition: 0.3s ease;
+    background: rgba(17, 37, 63, 0.95);
+    color: #e8eef8;
+    border: 1px solid rgba(91, 151, 220, 0.20);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition: box-shadow 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
 }
 
 .card-header {
-    border-radius: 18px 18px 0 0 !important;
-    font-weight: bold;
-    font-size: 20px;
+    background: rgba(24, 64, 108, 0.8);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(91, 151, 220, 0.2);
+    padding: 16px 20px;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-footer {
+    background: rgba(8, 25, 46, 0.7);
+    border-top: 1px solid rgba(91, 151, 220, 0.2);
 }
 
 /* ===== BUTTONS ===== */
 
 .btn {
-    border-radius: 12px;
-    font-weight: bold;
-    transition: all .3s;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 10px 18px;
+    transition: 0.25s ease;
 }
 
-.btn:hover {
+.btn-primary {
+    background: linear-gradient(135deg, #0879e8, #159cff);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0664c4, #0879e8);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,.20);
 }
 
-/* ===== FORM ===== */
-
-.form-control {
-    border-radius: 10px;
-    padding: 12px;
-    border: 1px solid #ced4da;
+.btn-success {
+    background: #07875b;
+    border-color: #07875b;
 }
 
-.form-control:focus {
-    border-color: #1565c0;
-    box-shadow: 0 0 10px rgba(21,101,192,.30);
+.btn-danger {
+    background: #d94350;
+    border-color: #d94350;
 }
 
-/* ===== TABLE ===== */
+.btn-warning {
+    color: #172337;
+}
+
+.btn-outline-primary {
+    color: #55b5ff;
+    border-color: #2999f5;
+}
+
+.btn-outline-primary:hover {
+    background: #0879e8;
+    border-color: #0879e8;
+}
+
+/* ===== FORMS ===== */
+
+.form-label {
+    color: #dce8f7;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    background: #0b1d33;
+    color: #ffffff;
+    border: 1px solid #294665;
+    border-radius: 9px;
+    padding: 11px 13px;
+}
+
+.form-control::placeholder {
+    color: #8398b3;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #102844;
+    color: #ffffff;
+    border-color: #249cff;
+    box-shadow: 0 0 0 3px rgba(36, 156, 255, 0.15);
+}
+
+.form-select option {
+    background: #102844;
+    color: #ffffff;
+}
+
+/* ===== TABLES ===== */
 
 .table {
+    color: #e8eef8;
+    border-color: #294665;
+}
+
+.table thead th {
+    background: #173758;
+    color: #ffffff;
+    border-color: #294665;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    background: rgba(15, 35, 59, 0.9);
+    color: #dce8f7;
+    border-color: #294665;
     vertical-align: middle;
 }
 
-.table thead {
-    font-weight: bold;
+.table tbody tr:hover td {
+    background: #1b4168;
+    color: #ffffff;
 }
 
-.table tbody tr:hover {
-    background: #eef6ff;
+.table-responsive {
+    border-radius: 10px;
+}
+
+/* ===== ALERT MESSAGES ===== */
+
+.atm-alert {
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #d1f5e3;
+    color: #075c38;
+}
+
+.alert-danger {
+    background: #ffe0e0;
+    color: #842029;
+}
+
+.alert-warning {
+    background: #fff1c7;
+    color: #664d03;
+}
+
+.alert-info {
+    background: #d9efff;
+    color: #084298;
+}
+
+/* ===== TEXT AND HEADINGS ===== */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+}
+
+p {
+    color: #c4d2e4;
+}
+
+.text-muted {
+    color: #9aadc4 !important;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* ===== FOOTER ===== */
+
+.atm-footer {
+    margin-top: 35px;
+    background: rgba(4, 15, 29, 0.97);
+    border-top: 1px solid rgba(70, 150, 255, 0.2);
+    color: #b8c8dc;
+}
+
+.footer-icon {
+    color: #36a5ff;
+    font-size: 25px;
+}
+
+.atm-footer p {
+    color: #ffffff;
+}
+
+.atm-footer small {
+    color: #91a6bf;
+}
+
+.footer-line {
+    width: 60px;
+    height: 2px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #168cff;
+}
+
+.footer-copy {
+    display: inline-block;
+    margin-top: 12px;
 }
 
 /* ===== BADGES ===== */
 
 .badge {
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 7px 10px;
+    border-radius: 6px;
 }
 
-/* ===== ALERT ===== */
+/* ===== RESPONSIVE DESIGN ===== */
 
-.alert {
-    border-radius: 10px;
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .nav-link {
+        padding: 10px 5px !important;
+    }
+
+    .card {
+        margin-bottom: 18px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    .atm-main > .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 9px 14px;
+    }
 }
+/* =====================================================
+   ATM CUSTOMER LOGIN PAGE
+===================================================== */
 
-/* ===== DASHBOARD BALANCE ===== */
-
-.balance-card {
-
-    background: linear-gradient(
-        135deg,
-        #198754,
-        #20c997
-    );
-
-    color: white;
-
+.atm-login-card {
+    overflow: hidden;
+    border: 1px solid rgba(70, 150, 255, 0.3);
     border-radius: 18px;
-
-    padding: 30px;
-
-    text-align: center;
-
-    box-shadow: 0 12px 25px rgba(0,0,0,.20);
-
 }
 
-/* ===== QUICK ACTION CARDS ===== */
-
-.action-card {
-
-    text-align: center;
-
-    padding: 20px;
-
+.atm-login-header {
+    background: linear-gradient(135deg, #09264a, #075da8);
+    padding: 30px 20px;
+    border: none;
 }
 
-.action-card i {
-
-    font-size: 50px;
-
-    margin-bottom: 15px;
-
+.atm-login-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 35px;
 }
 
-/* ===== LOGIN PAGE ===== */
+.atm-login-header h3 {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.atm-login-header p {
+    color: #c8e2ff;
+    font-size: 14px;
+}
+
+.atm-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #a9f5c7;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #36df8a;
+}
 
 .login-title {
-
-    color: white;
-
-    font-weight: bold;
-
-    text-align: center;
-
-    margin-bottom: 20px;
-
+    font-weight: 700;
+    color: #ffffff;
 }
 
 .login-subtitle {
-
-    color: #e3f2fd;
-
-    text-align: center;
-
-    margin-bottom: 35px;
-
+    color: #a8bad0;
+    font-size: 14px;
 }
 
-/* ===== FOOTER ===== */
-
-footer {
-
-    margin-top: 50px;
-
-    background: rgba(0,0,0,.35);
-
-    backdrop-filter: blur(8px);
-
-    color: white;
-
-    text-align: center;
-
-    padding: 20px;
-
+.atm-input {
+    background: #091b30;
+    border: 1px solid #315273;
+    color: #ffffff;
+    letter-spacing: 1px;
 }
 
-/* ===== LINKS ===== */
+.atm-input:focus {
+    background: #102844;
+    border-color: #219cff;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 156, 255, 0.15);
+}
 
-a {
+.atm-input::placeholder {
+    color: #8299b5;
+    letter-spacing: normal;
+}
 
+.pin-hint {
+    display: block;
+    color: #93a9c2;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.atm-link {
+    color: #42aaff;
     text-decoration: none;
-
+    font-weight: 600;
+    font-size: 14px;
 }
 
-a:hover {
-
+.atm-link:hover {
+    color: #8acaff;
     text-decoration: underline;
+}
+
+.atm-login-btn {
+    padding: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.atm-login-footer {
+    background: #0b2038;
+    padding: 25px;
+    border-top: 1px solid #294665;
+}
+
+.account-text {
+    color: #b5c8df;
+    font-size: 14px;
+}
+
+.atm-secondary-btn {
+    padding: 11px;
+    font-size: 14px;
+}
+
+.security-note {
+    color: #8fa8c3;
+    font-size: 12px;
+}
+
+/* LOGIN RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .atm-login-header {
+        padding: 25px 15px;
+    }
+
+    .atm-login-card .card-body {
+        padding: 25px 20px !important;
+    }
+
+    .atm-login-footer {
+        padding: 20px;
+    }
+}
+/* =====================================================
+   ATM ACCOUNT REGISTRATION PAGE
+===================================================== */
+
+.atm-register-card {
+    overflow: hidden;
+    border: 1px solid rgba(70, 150, 255, 0.3);
+    border-radius: 18px;
+}
+
+.atm-register-header {
+    background: linear-gradient(135deg, #09264a, #075da8);
+    padding: 30px 20px;
+    border: none;
+}
+
+.register-icon {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.atm-register-header h3 {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.atm-register-header p {
+    color: #c8e2ff;
+    font-size: 14px;
+}
+
+.register-title {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.register-subtitle {
+    color: #a8bad0;
+    font-size: 14px;
+}
+
+.atm-register-btn {
+    padding: 13px;
+    font-weight: 700;
+}
+
+.atm-register-footer {
+    background: #0b2038;
+    padding: 25px;
+    border-top: 1px solid #294665;
+}
+
+.atm-register-footer p {
+    color: #b5c8df;
+    font-size: 14px;
+}
+
+@media (max-width: 576px) {
+
+    .atm-register-header {
+        padding: 25px 15px;
+    }
+
+    .atm-register-card .card-body {
+        padding: 25px 20px !important;
+    }
+
+    .atm-register-footer {
+        padding: 20px;
+    }
+
+}
+/* =====================================================
+   ATM CUSTOMER DASHBOARD
+===================================================== */
+
+.atm-welcome-card {
+    background: linear-gradient(120deg, #102d4e, #174b79);
+    border: 1px solid rgba(78, 160, 255, 0.3);
+}
+
+.dashboard-label {
+    color: #58baff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.atm-welcome-card h2 {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.atm-welcome-card p {
+    color: #c3d7ec;
+    font-size: 14px;
+}
+
+.customer-icon {
+    color: #6bbcff;
+    font-size: 65px;
+}
+
+.customer-status {
+    display: inline-block;
+    color: #a9f5c7;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* BALANCE CARD */
+
+.atm-balance-card {
+    background: linear-gradient(120deg, #07539b, #087fca, #064c91);
+    border: 1px solid rgba(116, 194, 255, 0.4);
+    overflow: hidden;
+}
+
+.balance-icon {
+    font-size: 35px;
+    color: #c4e7ff;
+}
+
+.balance-label {
+    color: #d4eaff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.balance-amount {
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.balance-note {
+    color: #d0e9ff;
+    font-size: 13px;
+}
+
+/* SECTION HEADING */
+
+.section-heading h4 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: #9db2ca;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* ACTION CARDS */
+
+.atm-action-card {
+    background: #102944;
+    border: 1px solid #294b6d;
+    transition: 0.3s ease;
+}
+
+.atm-action-card:hover {
+    border-color: #299cff;
+    transform: translateY(-4px);
+}
+
+.atm-action-card h5 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.atm-action-card p {
+    color: #a8bad0;
+    font-size: 13px;
+    min-height: 40px;
+}
+
+.action-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 30px;
+}
+
+.deposit-icon {
+    color: #51e3a1;
+    background: rgba(25, 180, 115, 0.15);
+}
+
+.withdraw-icon {
+    color: #ff7b83;
+    background: rgba(230, 60, 75, 0.15);
+}
+
+.history-icon {
+    color: #62baff;
+    background: rgba(35, 140, 255, 0.15);
+}
+
+.pin-icon {
+    color: #ffd36a;
+    background: rgba(255, 190, 50, 0.15);
+}
+
+/* TRANSACTION CARDS */
+.atm-transactions-card {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.atm-transactions-header {
+    background: #153b60;
+    padding: 17px 22px;
+}
+
+.atm-transactions-header h5 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.atm-empty-state i {
+    color: #4caaff;
+}
+
+.atm-empty-state h5 {
+    color: #ffffff;
+}
+
+.atm-empty-state p {
+    color: #9db2ca;
+}
+
+/* DASHBOARD RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .customer-icon {
+        font-size: 45px;
+    }
+
+    .atm-welcome-card h2 {
+        font-size: 23px;
+    }
+
+    .balance-label {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .atm-transactions-header {
+        padding: 15px;
+    }
+
+}
+/* =====================================================
+   ATM CASH DEPOSIT PAGE
+===================================================== */
+
+.atm-operation-card {
+    overflow: hidden;
+    border: 1px solid rgba(70, 150, 255, 0.3);
+    border-radius: 18px;
+}
+
+.atm-operation-header {
+    background: linear-gradient(135deg, #075438, #087f65);
+    padding: 30px 20px;
+    border: none;
+}
+
+.operation-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 35px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.deposit-operation-icon {
+    color: #8effc7;
+}
+
+.atm-operation-header h3 {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.atm-operation-header p {
+    color: #c5f5df;
+    font-size: 14px;
+}
+
+.operation-title {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.operation-subtitle {
+    color: #a8bad0;
+    font-size: 14px;
+}
+
+.deposit-amount-input {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.deposit-info {
+    background: rgba(20, 150, 100, 0.12);
+    border: 1px solid rgba(55, 210, 145, 0.25);
+    border-radius: 9px;
+    padding: 12px;
+    color: #9deac4;
+    font-size: 13px;
+}
+
+.atm-operation-btn {
+    padding: 13px;
+    font-weight: 700;
+}
+
+.atm-operation-footer {
+    background: #0b2038;
+    padding: 22px;
+    border-top: 1px solid #294665;
+}
+
+@media (max-width: 576px) {
+
+    .atm-operation-header {
+        padding: 25px 15px;
+    }
+
+    .atm-operation-card .card-body {
+        padding: 25px 20px !important;
+    }
 
 }
 
-/* ===== RESPONSIVE ===== */
+/* Deposit PIN verification */
 
-@media (max-width:768px){
+.atm-pin-card {
+    max-width: 100%;
+    overflow: hidden;
+}
 
-.container{
+.pin-operation-icon {
+    background: rgba(13, 110, 253, 0.15);
+    color: #60a5fa;
+}
 
-padding:15px;
+.atm-pin-input {
+    letter-spacing: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.atm-pin-input::placeholder {
+    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.atm-pin-hint {
+    display: block;
+    margin-top: 12px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.atm-pin-hint i {
+    margin-right: 5px;
+    color: #60a5fa;
+}
+
+/* Withdrawal page */
+
+.withdrawal-operation-icon {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.withdrawal-btn {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    border: none;
+    color: #ffffff;
+}
+
+.withdrawal-btn:hover {
+    background: linear-gradient(135deg, #b91c1c, #991b1b);
+    color: #ffffff;
+}
+
+.atm-currency {
+    background: #1e293b;
+    color: #60a5fa;
+    border: 1px solid #475569;
+    font-weight: 700;
+}
+
+.atm-operation-hint {
+    display: block;
+    margin-top: 12px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.atm-operation-hint i {
+    color: #60a5fa;
+    margin-right: 5px;
+}
+
+/* Withdrawal PIN verification */
+
+.withdrawal-pin-icon {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* Transaction history page */
+.atm-history-header {
+    background: linear-gradient(135deg, #172554, #1e3a8a);
+    color: #ffffff;
+    padding: 22px 25px;
+    border-bottom: 1px solid #334155;
+}
+
+.atm-history-header h3 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.atm-history-header p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.atm-history-header .history-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.atm-history-table {
+    color: #e2e8f0;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.atm-history-table thead th {
+    background: #1e293b;
+    color: #cbd5e1;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #475569;
+}
+
+.atm-history-table tbody td {
+    background: #111827;
+    color: #e2e8f0;
+    padding: 16px 15px;
+    border-bottom: 1px solid #263449;
+    font-size: 14px;
+}
+
+.atm-history-table tbody tr:hover td {
+    background: #1e293b;
+}
+
+.transaction-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.deposit-badge {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.withdrawal-badge {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.transaction-amount,
+.transaction-balance {
+    font-weight: 600;
+}
+
+.atm-history-footer {
+    padding: 16px 24px;
+    background: #111827;
+    border-top: 1px solid #263449;
+}
+
+.atm-empty-state {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.atm-empty-state h5 {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.atm-empty-state p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+@media (max-width: 576px) {
+    .atm-history-header {
+        padding: 18px;
+    }
+
+    .atm-history-header h3 {
+        font-size: 19px;
+    }
+
+    .atm-history-table thead th,
+    .atm-history-table tbody td {
+        padding: 12px;
+    }
+}
+
+/* Change PIN page */
+
+.atm-pin-security-note {
+    padding: 12px 15px;
+    background: rgba(59, 130, 246, 0.10);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 10px;
+    color: #93c5fd;
+    font-size: 13px;
+}
+
+.atm-pin-security-note i {
+    color: #60a5fa;
+}
+
+/* Forgot PIN page */
+
+.forgot-pin-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+.forgot-pin-info {
+    padding: 12px 15px;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 10px;
+    color: #fcd34d;
+    font-size: 13px;
+}
+
+/* OTP verification page */
+
+.otp-operation-icon {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.atm-otp-input {
+    letter-spacing: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.atm-otp-input::placeholder {
+    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Reset PIN page */
+
+.reset-pin-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.atm-reset-info {
+    padding: 12px 15px;
+    background: rgba(34, 197, 94, 0.10);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 10px;
+    color: #86efac;
+    font-size: 13px;
+}
+
+.reset-pin-btn {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border: none;
+    color: #ffffff;
+}
+
+.reset-pin-btn:hover {
+    background: linear-gradient(135deg, #15803d, #166534);
+    color: #ffffff;
+}
+
+/* Notification page */
+
+.atm-notification-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.atm-notification-card .card-body {
+    padding: 45px 30px;
+}
+
+.notification-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    font-size: 42px;
+}
+
+.notification-title {
+    color: #f1f5f9;
+    font-weight: 700;
+}
+
+.notification-message {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.atm-notification-card .atm-operation-btn {
+    display: inline-block;
+    width: auto;
+    min-width: 180px;
+}
+
+/* Admin login page */
+
+.atm-admin-login-card {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.atm-admin-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #111827, #1e293b);
+    border-bottom: 1px solid #334155;
+}
+
+.admin-login-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    font-size: 36px;
+}
+
+.atm-admin-header h2 {
+    color: #f8fafc;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.atm-admin-header p {
+    color: #94a3b8;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.atm-admin-input-icon {
+    background: #1e293b;
+    color: #60a5fa;
+    border: 1px solid #475569;
+}
+
+.atm-admin-login-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.atm-admin-login-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    color: #ffffff;
+}
+
+.atm-admin-footer {
+    background: #111827;
+    border-top: 1px solid #263449;
+    padding: 16px;
+}
+
+/* Admin dashboard */
+
+.admin-welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-dashboard-title {
+    color: #f1f5f9;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.admin-dashboard-subtitle {
+    color: #94a3b8;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: rgba(34, 197, 94, 0.10);
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.admin-stat-card {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.admin-stat-card .card-body {
+    padding: 24px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.users-stat-card .stat-icon {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.transactions-stat-card .stat-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.balance-stat-card .stat-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.stat-value {
+    color: #f8fafc;
+    font-size: 29px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.stat-description {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.admin-actions-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.admin-actions-header {
+    background: #172554;
+    color: #ffffff;
+    padding: 20px 24px;
+    border-bottom: 1px solid #334155;
+}
+
+.admin-actions-header h5 {
+    font-weight: 700;
+}
+
+.admin-actions-header p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.admin-action-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    min-height: 90px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.admin-action-link:hover {
+    background: #263449;
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+}
+
+.admin-action-icon {
+    min-width: 43px;
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.add-user-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.view-user-icon {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.view-transaction-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+.admin-action-link h6 {
+    color: #f1f5f9;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.admin-action-link p {
+    color: #94a3b8;
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+.admin-action-link > i {
+    color: #64748b;
+}
+
+@media (max-width: 576px) {
+    .admin-dashboard-title {
+        font-size: 23px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+}
+
+/* Add user page */
+
+.admin-form-card {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.admin-form-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(135deg, #14532d, #166534);
+    border-bottom: 1px solid #334155;
+}
+
+.admin-form-icon {
+    min-width: 52px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: #86efac;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.admin-form-header h3 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.admin-form-header p {
+    color: #bbf7d0;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.admin-form-note {
+    padding: 13px 15px;
+    background: rgba(59, 130, 246, 0.10);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 10px;
+    color: #93c5fd;
+    font-size: 13px;
+}
+
+.admin-create-btn {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.admin-create-btn:hover {
+    background: linear-gradient(135deg, #15803d, #166534);
+    color: #ffffff;
+}
+
+@media (max-width: 576px) {
+    .admin-form-header {
+        padding: 18px;
+    }
+
+    .admin-form-card .card-body {
+        padding: 20px !important;
+    }
+}
+
+/* =================================
+   ADMIN USER MANAGEMENT
+================================= */
+
+.admin-users-page {
+    padding: 10px 0 30px;
+}
+
+.admin-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-users-title {
+    color: #f1f5f9;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.admin-users-subtitle {
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+.users-header-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.admin-users-card {
+    background: #172033;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.user-search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.user-search-box {
+    position: relative;
+    flex: 1;
+}
+
+.user-search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.user-search-box .form-control {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #f1f5f9;
+    border-radius: 10px;
+    padding: 12px 15px 12px 42px;
+}
+
+.user-search-box .form-control:focus {
+    background: #0f172a;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.user-search-box .form-control::placeholder {
+    color: #64748b;
+}
+
+.user-search-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.user-search-btn:hover {
+    background: #1d4ed8;
+}
+
+.users-table-heading {
+    border-bottom: 1px solid #334155;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+}
+
+.users-table-heading h5 {
+    color: #e2e8f0;
+    font-weight: 600;
+    margin: 0;
+}
+
+.users-table-heading i {
+    color: #60a5fa;
+    margin-right: 8px;
+}
+
+.admin-users-table {
+    color: #cbd5e1;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.admin-users-table thead th {
+    background: #0f172a;
+    color: #94a3b8;
+    border-color: #334155;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-users-table tbody td {
+    background: #172033;
+    color: #cbd5e1;
+    border-color: #334155;
+    padding: 16px 15px;
+}
+
+.admin-users-table tbody tr:hover td {
+    background: #1e293b;
+}
+
+.user-account {
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+.user-name-cell {
+    color: #f1f5f9;
+    font-weight: 500;
+}
+
+.user-name-cell i {
+    color: #60a5fa;
+    margin-right: 7px;
+}
+
+.user-balance {
+    color: #4ade80;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    padding: 7px 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.user-delete-btn:hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+.users-empty-state {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.users-empty-state i {
+    font-size: 42px;
+    color: #64748b;
+}
+
+.users-empty-state h5 {
+    color: #e2e8f0;
+    margin-top: 12px;
+}
+
+.users-empty-state p {
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+.users-card-footer {
+    border-top: 1px solid #334155;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.users-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #334155;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.users-back-btn:hover {
+    background: #475569;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+
+    .admin-users-title {
+        font-size: 23px;
+    }
+
+    .admin-users-card {
+        padding: 15px;
+    }
+
+    .user-search-form {
+        flex-direction: column;
+    }
+
+    .user-search-btn {
+        padding: 11px;
+    }
 
 }
 
-.card{
+/* =================================
+   ADMIN TRANSACTION MANAGEMENT
+================================= */
 
-margin-bottom:20px;
-
+.admin-transactions-page {
+    padding: 10px 0 30px;
 }
 
-.display-5{
-
-font-size:2.5rem;
-
+.admin-transactions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
 }
 
-h1{
-
-font-size:2rem;
-
+.admin-transactions-title {
+    color: #f1f5f9;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 
-.navbar-brand{
-
-font-size:20px;
-
+.admin-transactions-subtitle {
+    color: #94a3b8;
+    margin-bottom: 0;
 }
+
+.transactions-header-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.admin-transactions-card {
+    background: #172033;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.transaction-search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.transaction-search-box {
+    position: relative;
+    flex: 1;
+}
+
+.transaction-search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.transaction-search-box .form-control {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #f1f5f9;
+    border-radius: 10px;
+    padding: 12px 15px 12px 42px;
+}
+
+.transaction-search-box .form-control:focus {
+    background: #0f172a;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.transaction-search-box .form-control::placeholder {
+    color: #64748b;
+}
+
+.transaction-search-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.transaction-search-btn:hover {
+    background: #1d4ed8;
+}
+
+.transactions-table-heading {
+    border-bottom: 1px solid #334155;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+}
+
+.transactions-table-heading h5 {
+    color: #e2e8f0;
+    font-weight: 600;
+    margin: 0;
+}
+
+.transactions-table-heading i {
+    color: #60a5fa;
+    margin-right: 8px;
+}
+
+.admin-transactions-table {
+    color: #cbd5e1;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.admin-transactions-table thead th {
+    background: #0f172a;
+    color: #94a3b8;
+    border-color: #334155;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-transactions-table tbody td {
+    background: #172033;
+    color: #cbd5e1;
+    border-color: #334155;
+    padding: 16px 15px;
+    white-space: nowrap;
+}
+
+.admin-transactions-table tbody tr:hover td {
+    background: #1e293b;
+}
+
+.transaction-account {
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+.admin-transaction-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-deposit-badge {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+}
+
+.admin-withdrawal-badge {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.admin-transaction-amount {
+    color: #f1f5f9;
+    font-weight: 600;
+}
+
+.admin-transaction-balance {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.admin-transaction-date {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.admin-transaction-date i {
+    margin-right: 5px;
+    color: #60a5fa;
+}
+
+.admin-transactions-empty {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.admin-transactions-empty i {
+    font-size: 42px;
+    color: #64748b;
+}
+
+.admin-transactions-empty h5 {
+    color: #e2e8f0;
+    margin-top: 12px;
+}
+
+.admin-transactions-empty p {
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+.admin-transactions-footer {
+    border-top: 1px solid #334155;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.transactions-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #334155;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.transactions-back-btn:hover {
+    background: #475569;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+
+    .admin-transactions-title {
+        font-size: 23px;
+    }
+
+    .admin-transactions-card {
+        padding: 15px;
+    }
+
+    .transaction-search-form {
+        flex-direction: column;
+    }
+
+    .transaction-search-btn {
+        padding: 11px;
+    }
 
 }

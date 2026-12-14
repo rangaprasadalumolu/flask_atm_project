@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -6,74 +7,92 @@ Withdraw Money
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-4">
 
-    <div class="col-lg-5 col-md-7">
+    <div class="row justify-content-center">
 
-        <div class="card shadow-lg border-0 rounded-4">
+        <div class="col-lg-5 col-md-7">
 
-            <div class="card-header bg-danger text-white text-center">
+            <div class="card atm-operation-card">
 
-                <i class="bi bi-wallet2 display-5"></i>
+                <div class="atm-operation-header">
 
-                <h3 class="mt-2">
-
-                    Withdraw Money
-
-                </h3>
-
-            </div>
-
-            <div class="card-body p-4">
-
-                <form method="POST">
-
-                    <div class="mb-4">
-
-                        <label class="form-label">
-
-                            Amount (₹)
-
-                        </label>
-
-                        <input
-                            type="number"
-                            class="form-control form-control-lg"
-                            name="amount"
-                            min="1"
-                            step="0.01"
-                            placeholder="Enter Withdrawal Amount"
-                            required>
-
+                    <div class="operation-icon withdrawal-operation-icon">
+                        <i class="bi bi-wallet2"></i>
                     </div>
 
-                    <div class="d-grid">
+                    <h3 class="operation-title">
+                        Withdraw Money
+                    </h3>
 
-                        <button
-                            class="btn btn-danger btn-lg">
+                    <p class="operation-subtitle">
+                        Enter the amount you want to withdraw.
+                    </p>
 
-                            <i class="bi bi-arrow-up-circle"></i>
+                </div>
 
-                            Continue
+                <div class="card-body p-4">
 
-                        </button>
+                    <form method="POST">
 
-                    </div>
+                        <div class="mb-4">
 
-                </form>
+                            <label for="amount" class="form-label">
+                                Withdrawal Amount (₹)
+                            </label>
 
-            </div>
+                            <div class="input-group input-group-lg">
 
-            <div class="card-footer text-center">
+                                <span class="input-group-text atm-currency">
+                                    ₹
+                                </span>
 
-                <a href="{{ url_for('dashboard') }}"
-                   class="btn btn-outline-secondary">
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    class="form-control"
+                                    name="amount"
+                                    min="1"
+                                    step="0.01"
+                                    placeholder="Enter amount"
+                                    required>
 
-                    <i class="bi bi-arrow-left"></i>
+                            </div>
 
-                    Back to Dashboard
+                            <small class="atm-operation-hint">
+                                <i class="bi bi-info-circle"></i>
+                                Please check your balance before proceeding.
+                            </small>
 
-                </a>
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn atm-operation-btn withdrawal-btn">
+
+                                <i class="bi bi-arrow-up-circle me-2"></i>
+                                Continue
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer atm-operation-footer text-center">
+
+                    <a href="{{ url_for('dashboard') }}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
 
             </div>
 

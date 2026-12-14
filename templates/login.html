@@ -1,41 +1,64 @@
 {% extends "base.html" %}
 
 {% block title %}
-User Login
+ATM Banking | Customer Login
 {% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="row justify-content-center align-items-center">
 
-    <div class="col-lg-5 col-md-7">
+    <div class="col-lg-5 col-md-7 col-sm-10">
 
-        <div class="card shadow-lg border-0 rounded-4">
+        <div class="card atm-login-card">
 
-            <div class="card-header bg-primary text-white text-center py-4">
+            <!-- LOGIN HEADER -->
+            <div class="card-header atm-login-header text-center">
 
-                <i class="bi bi-bank display-5"></i>
+                <div class="atm-login-icon">
+                    <i class="bi bi-bank2"></i>
+                </div>
 
-                <h3 class="mt-2 mb-0">
-
-                    ATM Management System
-
+                <h3 class="mt-3 mb-1">
+                    ATM BANKING
                 </h3>
 
-                <small>Secure Banking Portal</small>
+                <p class="mb-0">
+                    Welcome to Secure Banking
+                </p>
+
+                <div class="atm-status mt-3">
+                    <span class="status-dot"></span>
+                    SECURE CONNECTION
+                </div>
 
             </div>
 
-            <div class="card-body p-4">
+
+            <!-- LOGIN FORM -->
+            <div class="card-body p-4 p-md-5">
+
+                <div class="text-center mb-4">
+
+                    <h4 class="login-title">
+                        Customer Login
+                    </h4>
+
+                    <p class="login-subtitle">
+                        Enter your account details to continue
+                    </p>
+
+                </div>
+
 
                 <form action="{{ url_for('login_post') }}" method="POST">
 
-                    <div class="mb-3">
+                    <!-- ACCOUNT NUMBER -->
+                    <div class="mb-4">
 
                         <label class="form-label">
 
-                            <i class="bi bi-credit-card"></i>
-
+                            <i class="bi bi-credit-card-2-front me-2"></i>
                             Account Number
 
                         </label>
@@ -43,20 +66,22 @@ User Login
                         <input
                             type="text"
                             name="account_no"
-                            class="form-control form-control-lg"
-                            placeholder="Enter Account Number"
+                            class="form-control form-control-lg atm-input"
+                            placeholder="Enter your account number"
+                            autocomplete="username"
                             required
                             autofocus>
 
                     </div>
 
+
+                    <!-- PIN -->
                     <div class="mb-4">
 
                         <label class="form-label">
 
-                            <i class="bi bi-key-fill"></i>
-
-                            PIN
+                            <i class="bi bi-shield-lock me-2"></i>
+                            Four Digit PIN
 
                         </label>
 
@@ -65,21 +90,42 @@ User Login
                             name="pin"
                             maxlength="4"
                             minlength="4"
-                            class="form-control form-control-lg"
-                            placeholder="Enter 4-Digit PIN"
+                            inputmode="numeric"
+                            pattern="[0-9]{4}"
+                            class="form-control form-control-lg atm-input"
+                            placeholder="••••"
+                            autocomplete="current-password"
                             required>
+
+                        <small class="pin-hint">
+                            <i class="bi bi-lock-fill me-1"></i>
+                            Your PIN is protected and encrypted.
+                        </small>
 
                     </div>
 
+
+                    <!-- FORGOT PIN -->
+                    <div class="text-end mb-4">
+
+                        <a href="{{ url_for('forgot_pin') }}"
+                           class="atm-link">
+
+                            Forgot PIN?
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
                     <div class="d-grid">
 
-                        <button
-                            type="submit"
-                            class="btn btn-primary btn-lg">
+                        <button type="submit"
+                                class="btn btn-primary btn-lg atm-login-btn">
 
-                            <i class="bi bi-box-arrow-in-right"></i>
-
-                            Login
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Secure Login
 
                         </button>
 
@@ -87,42 +133,44 @@ User Login
 
                 </form>
 
-                <hr>
+            </div>
 
-                <div class="text-center">
 
-                    <a href="{{ url_for('forgot_pin') }}"
-                       class="text-decoration-none">
+            <!-- FOOTER OPTIONS -->
+            <div class="card-footer atm-login-footer">
 
-                        Forgot PIN?
+                <div class="text-center mb-3">
 
-                    </a>
+                    <span class="account-text">
+                        Don't have an account?
+                    </span>
 
                 </div>
 
-            </div>
-
-            <div class="card-footer bg-light">
-
-                <div class="d-grid gap-2">
+                <div class="d-grid gap-3">
 
                     <a href="{{ url_for('register') }}"
-                       class="btn btn-success">
+                       class="btn btn-success atm-secondary-btn">
 
-                        <i class="bi bi-person-plus-fill"></i>
-
+                        <i class="bi bi-person-plus-fill me-2"></i>
                         Create New Account
 
                     </a>
 
                     <a href="{{ url_for('admin') }}"
-                       class="btn btn-outline-dark">
+                       class="btn btn-outline-primary atm-secondary-btn">
 
-                        <i class="bi bi-shield-lock-fill"></i>
-
-                        Admin Login
+                        <i class="bi bi-shield-lock-fill me-2"></i>
+                        Administrator Login
 
                     </a>
+
+                </div>
+
+                <div class="text-center mt-4 security-note">
+
+                    <i class="bi bi-shield-check me-1"></i>
+                    Your banking session is secure.
 
                 </div>
 

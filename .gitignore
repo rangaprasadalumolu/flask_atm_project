@@ -1,6 +1,27 @@
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Environment variables
 .env
-instance/
+.env.*
+!.env.example
+
+# Virtual environment
 venv/
-.env.local
+.venv/
+
+# Flask
+instance/
+
+# Database
+*.db
+*.sqlite3
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

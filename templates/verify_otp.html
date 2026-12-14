@@ -1,68 +1,99 @@
+
 {% extends "base.html" %}
 
 {% block title %}
-
 OTP Verification
-
 {% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-4">
 
-<div class="col-md-5">
+    <div class="row justify-content-center">
 
-<div class="card shadow">
+        <div class="col-lg-5 col-md-7">
 
-<div class="card-header bg-primary text-white">
+            <div class="card atm-operation-card">
 
-<h3 class="text-center">
+                <div class="atm-operation-header">
 
-Verify OTP
+                    <div class="operation-icon otp-operation-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
 
-</h3>
+                    <h3 class="operation-title">
+                        Verify OTP
+                    </h3>
 
-</div>
+                    <p class="operation-subtitle">
+                        Enter the 6-digit OTP sent to your registered email.
+                    </p>
 
-<div class="card-body">
+                </div>
 
-<form method="POST">
+                <div class="card-body p-4">
 
-<div class="mb-4">
+                    <form method="POST">
 
-<label>
+                        <div class="mb-4">
 
-Enter OTP
+                            <label for="otp" class="form-label">
+                                One-Time Password (OTP)
+                            </label>
 
-</label>
+                            <input
+                                type="text"
+                                id="otp"
+                                name="otp"
+                                maxlength="6"
+                                minlength="6"
+                                pattern="[0-9]{6}"
+                                inputmode="numeric"
+                                autocomplete="one-time-code"
+                                class="form-control form-control-lg text-center atm-otp-input"
+                                placeholder="Enter 6-digit OTP"
+                                required>
 
-<input
-type="text"
-name="otp"
-maxlength="6"
-class="form-control text-center"
-required>
+                            <small class="atm-pin-hint">
+                                <i class="bi bi-clock me-1"></i>
+                                Enter the OTP before it expires.
+                            </small>
 
-</div>
+                        </div>
 
-<div class="d-grid">
+                        <div class="d-grid">
 
-<button
-class="btn btn-primary">
+                            <button type="submit"
+                                    class="btn atm-operation-btn">
 
-Verify OTP
+                                <i class="bi bi-check-circle me-2"></i>
+                                Verify OTP
 
-</button>
+                            </button>
 
-</div>
+                        </div>
 
-</form>
+                    </form>
 
-</div>
+                </div>
 
-</div>
+                <div class="card-footer atm-operation-footer text-center">
 
-</div>
+                    <a href="{{ url_for('forgot_pin') }}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

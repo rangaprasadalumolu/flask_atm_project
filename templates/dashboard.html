@@ -1,76 +1,52 @@
 {% extends "base.html" %}
 
 {% block title %}
-Dashboard
+ATM Banking | Customer Dashboard
 {% endblock %}
 
 {% block content %}
 
-<div class="container">
+<div class="atm-dashboard">
 
-    <!-- Welcome Section -->
+    <!-- WELCOME SECTION -->
+    <div class="card atm-welcome-card mb-4">
 
-    <div class="row mb-4">
+        <div class="card-body p-4">
 
-        <div class="col-md-12">
+            <div class="row align-items-center">
 
-            <div class="card shadow border-0">
+                <div class="col-md-8">
 
-                <div class="card-body">
+                    <span class="dashboard-label">
+                        CUSTOMER DASHBOARD
+                    </span>
 
-                    <h3 class="text-primary">
+                    <h2 class="mt-2 mb-2">
+                        Welcome, {{ user.name }}
+                    </h2>
 
-                        Welcome,
-
-                        {{ user.name }}
-
-                    </h3>
-
-                    <p class="mb-1">
-
-                        <strong>Account Number :</strong>
-
-                        {{ user.account_no }}
-
+                    <p class="mb-2">
+                        <i class="bi bi-credit-card-2-front me-2"></i>
+                        Account Number: {{ user.account_no }}
                     </p>
 
-                    <p>
-
-                        <strong>Email :</strong>
-
+                    <p class="mb-0">
+                        <i class="bi bi-envelope me-2"></i>
                         {{ user.email }}
-
                     </p>
 
                 </div>
 
-            </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
 
-        </div>
+                    <div class="customer-icon">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
 
-    </div>
-
-    <!-- Balance Card -->
-
-    <div class="row mb-4">
-
-        <div class="col-md-12">
-
-            <div class="card bg-success text-white shadow border-0">
-
-                <div class="card-body text-center">
-
-                    <h5>
-
-                        Available Balance
-
-                    </h5>
-
-                    <h1>
-
-                        ₹ {{ "%.2f"|format(user.balance) }}
-
-                    </h1>
+                    <span class="customer-status">
+                        <span class="status-dot"></span>
+                        Active Account
+                    </span>
 
                 </div>
 
@@ -80,111 +56,183 @@ Dashboard
 
     </div>
 
-    <!-- Quick Actions -->
 
-    <div class="row g-4 mb-5">
+    <!-- AVAILABLE BALANCE -->
+    <div class="card atm-balance-card mb-4">
 
-        <div class="col-lg-3 col-md-6">
+        <div class="card-body text-center p-4 p-md-5">
 
-            <div class="card shadow h-100">
+            <div class="balance-icon mb-3">
+                <i class="bi bi-wallet2"></i>
+            </div>
 
-                <div class="card-body text-center">
+            <p class="balance-label mb-2">
+                AVAILABLE ACCOUNT BALANCE
+            </p>
 
-                    <i class="bi bi-cash-stack display-4 text-success"></i>
+            <h1 class="balance-amount mb-2">
+                ₹ {{ "%.2f"|format(user.balance) }}
+            </h1>
 
-                    <h5 class="mt-3">
+            <p class="balance-note mb-0">
+                <i class="bi bi-shield-check me-1"></i>
+                Your current available balance
+            </p>
 
-                        Deposit
+        </div>
 
-                    </h5>
+    </div>
 
-                    <a href="{{ url_for('deposit') }}"
-                       class="btn btn-success mt-2">
 
-                        Deposit Money
+    <!-- QUICK BANKING SERVICES -->
+    <div class="dashboard-section mb-4">
 
-                    </a>
+        <div class="section-heading mb-3">
+
+            <h4>
+                <i class="bi bi-grid-fill me-2"></i>
+                Banking Services
+            </h4>
+
+            <p>
+                Select an option to continue
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- DEPOSIT -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card atm-action-card h-100">
+
+                    <div class="card-body text-center">
+
+                        <div class="action-icon deposit-icon">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+
+                        <h5 class="mt-3">
+                            Cash Deposit
+                        </h5>
+
+                        <p>
+                            Add money to your account.
+                        </p>
+
+                        <a href="{{ url_for('deposit') }}"
+                           class="btn btn-success w-100">
+
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Deposit Money
+
+                        </a>
+
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
 
-        <div class="col-lg-3 col-md-6">
+            <!-- WITHDRAW -->
+            <div class="col-lg-3 col-md-6">
 
-            <div class="card shadow h-100">
+                <div class="card atm-action-card h-100">
 
-                <div class="card-body text-center">
+                    <div class="card-body text-center">
 
-                    <i class="bi bi-wallet2 display-4 text-danger"></i>
+                        <div class="action-icon withdraw-icon">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
 
-                    <h5 class="mt-3">
+                        <h5 class="mt-3">
+                            Cash Withdrawal
+                        </h5>
 
-                        Withdraw
+                        <p>
+                            Withdraw money from your account.
+                        </p>
 
-                    </h5>
+                        <a href="{{ url_for('withdrawal') }}"
+                           class="btn btn-danger w-100">
 
-                    <a href="{{ url_for('withdrawal') }}"
-                       class="btn btn-danger mt-2">
+                            <i class="bi bi-arrow-down-circle me-1"></i>
+                            Withdraw Money
 
-                        Withdraw
+                        </a>
 
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-
-            <div class="card shadow h-100">
-
-                <div class="card-body text-center">
-
-                    <i class="bi bi-clock-history display-4 text-primary"></i>
-
-                    <h5 class="mt-3">
-
-                        Transactions
-
-                    </h5>
-
-                    <a href="{{ url_for('transactions') }}"
-                       class="btn btn-primary mt-2">
-
-                        View History
-
-                    </a>
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
 
-        <div class="col-lg-3 col-md-6">
+            <!-- TRANSACTIONS -->
+            <div class="col-lg-3 col-md-6">
 
-            <div class="card shadow h-100">
+                <div class="card atm-action-card h-100">
 
-                <div class="card-body text-center">
+                    <div class="card-body text-center">
 
-                    <i class="bi bi-key-fill display-4 text-warning"></i>
+                        <div class="action-icon history-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
 
-                    <h5 class="mt-3">
+                        <h5 class="mt-3">
+                            Transactions
+                        </h5>
 
-                        Change PIN
+                        <p>
+                            Check your previous transactions.
+                        </p>
 
-                    </h5>
+                        <a href="{{ url_for('transactions') }}"
+                           class="btn btn-primary w-100">
 
-                    <a href="{{ url_for('update_pin') }}"
-                       class="btn btn-warning">
+                            <i class="bi bi-list-ul me-1"></i>
+                            View History
 
-                        Update PIN
+                        </a>
 
-                    </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHANGE PIN -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card atm-action-card h-100">
+
+                    <div class="card-body text-center">
+
+                        <div class="action-icon pin-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+
+                        <h5 class="mt-3">
+                            Change PIN
+                        </h5>
+
+                        <p>
+                            Update your account security PIN.
+                        </p>
+
+                        <a href="{{ url_for('update_pin') }}"
+                           class="btn btn-warning w-100">
+
+                            <i class="bi bi-key me-1"></i>
+                            Update PIN
+
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -194,105 +242,115 @@ Dashboard
 
     </div>
 
-    <!-- Recent Transactions -->
 
-    <div class="card shadow">
+    <!-- RECENT TRANSACTIONS -->
+    <div class="card atm-transactions-card">
 
-        <div class="card-header bg-dark text-white">
+        <div class="card-header atm-transactions-header">
 
-            <h5 class="mb-0">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-                Recent Transactions
+                <h5 class="mb-0">
+                    <i class="bi bi-receipt me-2"></i>
+                    Recent Transactions
+                </h5>
 
-            </h5>
+                <a href="{{ url_for('transactions') }}"
+                   class="btn btn-outline-light btn-sm">
+
+                    View All
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
 
         </div>
+
 
         <div class="card-body">
 
             {% if recent_transactions %}
 
-            <div class="table-responsive">
+                <div class="table-responsive">
 
-                <table class="table table-hover table-striped align-middle">
+                    <table class="table align-middle mb-0">
 
-                    <thead class="table-primary">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction Type</th>
+                                <th>Amount</th>
+                                <th>Available Balance</th>
+                            </tr>
+                        </thead>
 
-                        <tr>
+                        <tbody>
 
-                            <th>Date</th>
+                            {% for transaction in recent_transactions %}
 
-                            <th>Type</th>
+                                <tr>
 
-                            <th>Amount</th>
+                                    <td>
+                                        <i class="bi bi-calendar3 me-2"></i>
+                                        {{ transaction.transaction_date }}
+                                    </td>
 
-                            <th>Balance</th>
+                                    <td>
 
-                        </tr>
+                                        {% if transaction.transaction_type == "Deposit" %}
 
-                    </thead>
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-arrow-down-circle me-1"></i>
+                                                Deposit
+                                            </span>
 
-                    <tbody>
+                                        {% else %}
 
-                    {% for transaction in recent_transactions %}
+                                            <span class="badge bg-danger">
+                                                <i class="bi bi-arrow-up-circle me-1"></i>
+                                                Withdrawal
+                                            </span>
 
-                        <tr>
+                                        {% endif %}
 
-                            <td>
+                                    </td>
 
-                                {{ transaction.transaction_date }}
+                                    <td class="fw-semibold">
 
-                            </td>
+                                        ₹ {{ "%.2f"|format(transaction.amount) }}
 
-                            <td>
+                                    </td>
 
-                                {% if transaction.transaction_type=="Deposit" %}
+                                    <td class="fw-semibold">
 
-                                    <span class="badge bg-success">
+                                        ₹ {{ "%.2f"|format(transaction.balance) }}
 
-                                        Deposit
+                                    </td>
 
-                                    </span>
+                                </tr>
 
-                                {% else %}
+                            {% endfor %}
 
-                                    <span class="badge bg-danger">
+                        </tbody>
 
-                                        Withdrawal
+                    </table>
 
-                                    </span>
-
-                                {% endif %}
-
-                            </td>
-
-                            <td>
-
-                                ₹ {{ "%.2f"|format(transaction.amount) }}
-
-                            </td>
-
-                            <td>
-
-                                ₹ {{ "%.2f"|format(transaction.balance) }}
-
-                            </td>
-
-                        </tr>
-
-                    {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
+                </div>
 
             {% else %}
 
-                <div class="alert alert-info text-center">
+                <div class="atm-empty-state text-center py-5">
 
-                    No Transactions Found.
+                    <i class="bi bi-receipt display-4"></i>
+
+                    <h5 class="mt-3">
+                        No Transactions Found
+                    </h5>
+
+                    <p>
+                        Your transaction history will appear here.
+                    </p>
 
                 </div>
 

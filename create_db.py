@@ -1,85 +1,62 @@
+
 import sqlite3
+import os
 
-DATABASE = "atm.db"
-
-conn = sqlite3.connect(DATABASE)
-
-cursor = conn.cursor()
+DATABASE = os.path.join(os.path.dirname(__file__), "atm.db")
 
 
-# ==========================================================
-# USERS TABLE
-# ==========================================================
+def create_database():
 
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS users (
+    conn = sqlite3.connect(DATABASE)
 
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    # Enable foreign key support
+    conn.execute("PRAGMA foreign_keys = ON")
 
-    account_no TEXT UNIQUE NOT NULL,
+    cursor = conn.cursor()
 
-    name TEXT NOT NULL,
+    # Users Table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        account_no TEXT UNIQUE NOT NULL,
+        name TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL,
+        pin TEXT NOT NULL,
+        balance REAL NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
 
-    email TEXT UNIQUE NOT NULL,
+    # Transactions Table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        account_no TEXT NOT NULL,
+        transaction_type TEXT NOT NULL,
+        amount REAL NOT NULL,
+        balance REAL NOT NULL,
+        transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-    pin TEXT NOT NULL,
+        FOREIGN KEY(account_no)
+        REFERENCES users(account_no)
+        ON DELETE CASCADE
+    )
+    """)
 
-    balance REAL NOT NULL DEFAULT 0,
+    # Admin Table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS admin (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL
+    )
+    """)
 
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    conn.commit()
+    conn.close()
 
-)
-""")
-
-
-# ==========================================================
-# TRANSACTIONS TABLE
-# ==========================================================
-
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS transactions (
-
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-    account_no TEXT NOT NULL,
-
-    transaction_type TEXT NOT NULL,
-
-    amount REAL NOT NULL,
-
-    balance REAL NOT NULL,
-
-    transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    FOREIGN KEY(account_no)
-
-    REFERENCES users(account_no)
-
-    ON DELETE CASCADE
-
-)
-""")
-
-
-# ==========================================================
-# ADMIN TABLE
-# ==========================================================
-
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS admin (
-
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-    username TEXT UNIQUE NOT NULL,
-
-    password TEXT NOT NULL
-
-)
-""")
+    print("ATM Database created successfully!")
 
 
-conn.commit()
-
-conn.close()
-
-print("Database created successfully.")
+if __name__ == "__main__":
+    create_database()

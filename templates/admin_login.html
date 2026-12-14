@@ -1,73 +1,121 @@
+
 {% extends "base.html" %}
 
-{% block title %}Admin Login{% endblock %}
+{% block title %}
+Admin Login
+{% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container py-5">
 
-<div class="col-lg-5">
+    <div class="row justify-content-center">
 
-<div class="card shadow-lg">
+        <div class="col-lg-5 col-md-7">
 
-<div class="card-header bg-dark text-white text-center">
+            <div class="card atm-admin-login-card">
 
-<h2>
+                <div class="atm-admin-header">
 
-<i class="bi bi-shield-lock-fill"></i>
+                    <div class="admin-login-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
 
-Admin Login
+                    <h2>Administrator Login</h2>
 
-</h2>
+                    <p>
+                        Secure access to ATM management
+                    </p>
 
-</div>
+                </div>
 
-<div class="card-body">
+                <div class="card-body p-4">
 
-<form method="POST">
+                    <form method="POST">
 
-<div class="mb-3">
+                        <div class="mb-3">
 
-<label>Username</label>
+                            <label for="username" class="form-label">
+                                Admin Username
+                            </label>
 
-<input
-type="text"
-name="username"
-class="form-control"
-required>
+                            <div class="input-group input-group-lg">
 
-</div>
+                                <span class="input-group-text atm-admin-input-icon">
+                                    <i class="bi bi-person-fill"></i>
+                                </span>
 
-<div class="mb-4">
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    class="form-control"
+                                    placeholder="Enter username"
+                                    autocomplete="username"
+                                    required>
 
-<label>Password</label>
+                            </div>
 
-<input
-type="password"
-name="password"
-class="form-control"
-required>
+                        </div>
 
-</div>
+                        <div class="mb-4">
 
-<div class="d-grid">
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
 
-<button
-class="btn btn-dark">
+                            <div class="input-group input-group-lg">
 
-Login
+                                <span class="input-group-text atm-admin-input-icon">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
 
-</button>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter password"
+                                    autocomplete="current-password"
+                                    required>
 
-</div>
+                            </div>
 
-</form>
+                        </div>
 
-</div>
+                        <div class="d-grid">
 
-</div>
+                            <button type="submit"
+                                    class="btn atm-admin-login-btn">
 
-</div>
+                                <i class="bi bi-box-arrow-in-right me-2"></i>
+                                Admin Login
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer atm-admin-footer text-center">
+
+                    <a href="{{ url_for('login') }}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to User Login
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
